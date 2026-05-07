@@ -1,0 +1,10 @@
+[
+  {"txn_id": "T9001", "acct_id": "A1001", "amount": 5000.00, "type": "CREDIT", "ts": "2025-09-01T10:14:22"},
+  {"txn_id": "T9002", "acct_id": "A1002", "amount": 12000.00, "type": "DEBIT",  "ts": "2025-09-01T11:02:10"},
+  {"txn_id": "T9003", "acct_id": "A1003", "amount":   200.00, "type": "CREDIT", "ts": "2025-09-02T09:45:00"},
+  {"txn_id": "T9004", "acct_id": "A1006", "amount": 75000.00, "type": "DEBIT",  "ts": "2025-09-02T14:30:11"},
+  {"txn_id": "T9005", "acct_id": "A1004", "amount":   850.00, "type": "CREDIT", "ts": "2025-09-03T08:20:00"},
+  {"txn_id": "T9006", "acct_id": "A1009", "amount":  2300.00, "type": "DEBIT",  "ts": "2025-09-03T16:11:45"},
+  {"txn_id": "T9007", "acct_id": "A1010", "amount": 11500.00, "type": "CREDIT", "ts": "2025-09-04T12:00:00"},
+  {"txn_id": "T9008", "acct_id": "A1001", "amount":   450.00, "type": "DEBIT",  "ts": "2025-09-04T18:05:33"}
+]

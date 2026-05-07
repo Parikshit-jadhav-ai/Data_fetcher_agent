@@ -1,0 +1,71 @@
+# Maps regulatory report metrics -> source system fields.
+# Edit this file when a new regulator obligation comes in;
+# code shouldn't need to change for a simple field rename.
+
+reports:
+
+  rbi_basel_iii_liquidity:
+    description: "RBI Basel III - liquidity snapshot (mock subset)"
+    sources:
+      - core_banking_accounts
+      - transactions
+    metrics:
+      total_active_deposits:
+        source: core_banking_accounts
+        field: balance
+        filter: { status: ACTIVE, acct_type: [SAVINGS, CURRENT, FD] }
+        aggregate: sum
+      active_account_count:
+        source: core_banking_accounts
+        field: acct_id
+        filter: { status: ACTIVE }
+        aggregate: count
+      dormant_account_count:
+        source: core_banking_accounts
+        field: acct_id
+        filter: { status: DORMANT }
+        aggregate: count
+      gross_debit_volume:
+        source: transactions
+        field: amount
+        filter: { type: DEBIT }
+        aggregate: sum
+      gross_credit_volume:
+        source: transactions
+        field: amount
+        filter: { type: CREDIT }
+        aggregate: sum
+
+  rbi_kyc_risk_summary:
+    description: "Customer KYC risk distribution"
+    sources:
+      - customers
+    metrics:
+      high_risk_customers:
+        source: customers
+        field: cust_id
+        filter: { kyc_risk: HIGH }
+        aggregate: count
+      medium_risk_customers:
+        source: customers
+        field: cust_id
+        filter: { kyc_risk: MEDIUM }
+        aggregate: count
+      low_risk_customers:
+        source: customers
+        field: cust_id
+        filter: { kyc_risk: LOW }
+        aggregate: count
+
+# Connection info for each logical source.
+sources:
+  core_banking_accounts:
+    type: csv
+    path: mock_data/core_banking_accounts.csv
+  transactions:
+    type: json
+    path: mock_data/transactions.json
+  customers:
+    type: sqlite
+    path: mock_data/customers.db
+    table: customers
